@@ -13,11 +13,11 @@
   "env": {
     "ADMIN_EMAIL": {
       "description": "We will create an admin user with this email.",
-      "value": "spree@example.com"
+      "required": true
     },
     "ADMIN_PASSWORD": {
-      "description": "We will create an admin user with this password.",
-      "value": "spree123"
+      "description": "We will create an admin user with this password. Use a strong, unique password.",
+      "required": true
     },
     "SECRET_KEY_BASE": {
       "description": "A secret key for verifying the integrity of signed cookies.",

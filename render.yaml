@@ -50,8 +50,8 @@ envVarGroups:
       #- key: RAILS_MASTER_KEY # for production installs uncomment this line
       #  sync: false # for production installs uncomment this line
       - key: ADMIN_EMAIL
-        value: 'spree@example.com'
+        sync: false
       - key: ADMIN_PASSWORD
-        value: 'spree123'
+        sync: false
       - key: AUTO_ACCEPT
         value: 'true'
