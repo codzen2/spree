@@ -1,14 +1,10 @@
 # This migration comes from spree (originally 20210915064326)
+require_relative "../../lib/spree_starter/migration_helpers"
+
 class AddMetadataToSpreePayments < ActiveRecord::Migration[5.2]
+  include SpreeStarter::MigrationHelpers
+
   def change
-    change_table :spree_payments do |t|
-      if t.respond_to? :jsonb
-        add_column :spree_payments, :public_metadata, :jsonb
-        add_column :spree_payments, :private_metadata, :jsonb
-      else
-        add_column :spree_payments, :public_metadata, :json
-        add_column :spree_payments, :private_metadata, :json
-      end
-    end
+    add_metadata_columns(:spree_payments)
   end
 end

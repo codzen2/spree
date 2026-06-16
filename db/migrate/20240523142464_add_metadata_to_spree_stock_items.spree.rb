@@ -1,14 +1,10 @@
 # This migration comes from spree (originally 20220613133029)
+require_relative "../../lib/spree_starter/migration_helpers"
+
 class AddMetadataToSpreeStockItems < ActiveRecord::Migration[5.2]
+  include SpreeStarter::MigrationHelpers
+
   def change
-    change_table :spree_stock_items do |t|
-      if t.respond_to? :jsonb
-        add_column :spree_stock_items, :public_metadata, :jsonb
-        add_column :spree_stock_items, :private_metadata, :jsonb
-      else
-        add_column :spree_stock_items, :public_metadata, :json
-        add_column :spree_stock_items, :private_metadata, :json
-      end
-    end
+    add_metadata_columns(:spree_stock_items)
   end
 end
