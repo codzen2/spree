@@ -10,7 +10,9 @@ Rails.application.routes.draw do
   mount Spree::Core::Engine, at: '/'
 
   # https://github.com/basecamp/mission_control-jobs?tab=readme-ov-file#basic-configuration
-  mount MissionControl::Jobs::Engine, at: "/jobs"
+  authenticate :spree_user, ->(u) { u.has_spree_role?('admin') } do
+    mount MissionControl::Jobs::Engine, at: "/jobs"
+  end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
