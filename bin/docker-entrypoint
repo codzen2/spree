@@ -2,7 +2,12 @@
 
 # If running the rails server then create or migrate existing database
 if [ "${1}" == "./bin/rails" ] && [ "${2}" == "server" ]; then
-  AUTO_ACCEPT=1 ./bin/rails db:prepare
+  echo "Preparing database..."
+  if ! AUTO_ACCEPT=1 ./bin/rails db:prepare; then
+    echo "ERROR: Database preparation failed. Check database configuration and connectivity." >&2
+    exit 1
+  fi
+  echo "Database ready."
 fi
 
 exec "${@}"

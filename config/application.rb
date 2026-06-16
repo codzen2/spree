@@ -12,12 +12,22 @@ module SpreeStarter
     config.to_prepare do
       # Load application's model / class decorators
       Dir.glob(File.join(File.dirname(__FILE__), "../app/**/*_decorator*.rb")) do |c|
-        Rails.configuration.cache_classes ? require(c) : load(c)
+        begin
+          Rails.configuration.cache_classes ? require(c) : load(c)
+        rescue StandardError => e
+          Rails.logger.error("Failed to load decorator #{c}: #{e.message}")
+          raise
+        end
       end
 
       # Load application's view overrides
       Dir.glob(File.join(File.dirname(__FILE__), "../app/overrides/*.rb")) do |c|
-        Rails.configuration.cache_classes ? require(c) : load(c)
+        begin
+          Rails.configuration.cache_classes ? require(c) : load(c)
+        rescue StandardError => e
+          Rails.logger.error("Failed to load override #{c}: #{e.message}")
+          raise
+        end
       end
     end
     # Initialize configuration defaults for originally generated Rails version.
