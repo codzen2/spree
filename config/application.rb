@@ -10,15 +10,13 @@ module SpreeStarter
   class Application < Rails::Application
 
     config.to_prepare do
+      require_relative "../lib/spree_starter/class_loader"
+
       # Load application's model / class decorators
-      Dir.glob(File.join(File.dirname(__FILE__), "../app/**/*_decorator*.rb")) do |c|
-        Rails.configuration.cache_classes ? require(c) : load(c)
-      end
+      SpreeStarter::ClassLoader.load_files("app/**/*_decorator*.rb")
 
       # Load application's view overrides
-      Dir.glob(File.join(File.dirname(__FILE__), "../app/overrides/*.rb")) do |c|
-        Rails.configuration.cache_classes ? require(c) : load(c)
-      end
+      SpreeStarter::ClassLoader.load_files("app/overrides/*.rb")
     end
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.1

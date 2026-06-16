@@ -1,14 +1,10 @@
 # This migration comes from spree (originally 20220120092821)
+require_relative "../../lib/spree_starter/migration_helpers"
+
 class AddMetadataToSpreeTaxRates < ActiveRecord::Migration[5.2]
+  include SpreeStarter::MigrationHelpers
+
   def change
-    change_table :spree_tax_rates do |t|
-      if t.respond_to? :jsonb
-        add_column :spree_tax_rates, :public_metadata, :jsonb
-        add_column :spree_tax_rates, :private_metadata, :jsonb
-      else
-        add_column :spree_tax_rates, :public_metadata, :json
-        add_column :spree_tax_rates, :private_metadata, :json
-      end
-    end
+    add_metadata_columns(:spree_tax_rates)
   end
 end
